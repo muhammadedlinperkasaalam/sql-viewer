@@ -3,32 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SQL Table Viewer</title>
+  <title>Multi-DB SQL File Viewer</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Header -->
-  <header class="bg-slate-900 text-white px-6 py-4 shadow">
-    <h1 class="text-lg font-semibold">SQL Database Viewer</h1>
+  <!-- Header & Form Pilih File .sql -->
+  <header class="bg-slate-900 text-white px-6 py-4 shadow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div>
+      <h1 class="text-lg font-semibold">SQL Dump File Viewer</h1>
+      <p id="active-file-label" class="text-xs text-slate-400">Belum ada file .sql yang dibuka</p>
+    </div>
+
+    <form id="upload-form" class="flex items-center gap-2">
+      <input
+        type="file"
+        id="sql-file-input"
+        accept=".sql"
+        required
+        class="text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer"
+      />
+      <button
+        type="submit"
+        id="upload-btn"
+        class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded transition"
+      >
+        Buka File
+      </button>
+    </form>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto p-4 gap-4">
+  <!-- Main Content (3 Kolom: Database -> Tabel -> Isi Data) -->
+  <main class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto p-4 gap-4">
     
-    <!-- Sidebar Daftar Tabel -->
-    <aside class="w-full md:w-64 bg-white rounded-lg shadow p-4 shrink-0">
-      <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Daftar Tabel</h2>
-      <ul id="table-list" class="space-y-1">
-        <li class="text-sm text-slate-400">Memuat tabel...</li>
+    <!-- Kolom 1: Daftar Database -->
+    <aside class="w-full lg:w-60 bg-white rounded-lg shadow p-4 shrink-0">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">1. Daftar Database</h2>
+      <ul id="db-list" class="space-y-1">
+        <li class="text-sm text-slate-400">Unggah file .sql di atas.</li>
       </ul>
     </aside>
 
-    <!-- Area Konten Isi Tabel -->
+    <!-- Kolom 2: Daftar Tabel -->
+    <aside class="w-full lg:w-64 bg-white rounded-lg shadow p-4 shrink-0">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">2. Daftar Tabel</h2>
+      <ul id="table-list" class="space-y-1">
+        <li class="text-sm text-slate-400">Pilih database terlebih dahulu.</li>
+      </ul>
+    </aside>
+
+    <!-- Kolom 3: Isi Tabel -->
     <section class="flex-1 bg-white rounded-lg shadow p-4 overflow-hidden flex flex-col">
-      <div class="flex items-center justify-between border-b pb-3 mb-4">
+      <div class="flex flex-wrap items-center justify-between border-b pb-3 mb-4 gap-2">
         <h2 id="active-table-title" class="text-base font-bold text-slate-700">
-          Pilih tabel di samping untuk melihat data
+          3. Isi Tabel
         </h2>
         <span id="row-counter" class="text-xs bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full hidden">
           0 baris
@@ -36,7 +64,7 @@
       </div>
 
       <div id="table-container" class="overflow-x-auto flex-1">
-        <p class="text-sm text-slate-400">Belum ada tabel yang dipilih.</p>
+        <p class="text-sm text-slate-400">Pilih database lalu klik nama tabel untuk melihat isinya.</p>
       </div>
     </section>
 
