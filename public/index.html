@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Table Viewer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white px-6 py-4 shadow">
+    <h1 class="text-lg font-semibold">SQL Database Viewer</h1>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto p-4 gap-4">
+    
+    <!-- Sidebar Daftar Tabel -->
+    <aside class="w-full md:w-64 bg-white rounded-lg shadow p-4 shrink-0">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Daftar Tabel</h2>
+      <ul id="table-list" class="space-y-1">
+        <li class="text-sm text-slate-400">Memuat tabel...</li>
+      </ul>
+    </aside>
+
+    <!-- Area Konten Isi Tabel -->
+    <section class="flex-1 bg-white rounded-lg shadow p-4 overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <h2 id="active-table-title" class="text-base font-bold text-slate-700">
+          Pilih tabel di samping untuk melihat data
+        </h2>
+        <span id="row-counter" class="text-xs bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full hidden">
+          0 baris
+        </span>
+      </div>
+
+      <div id="table-container" class="overflow-x-auto flex-1">
+        <p class="text-sm text-slate-400">Belum ada tabel yang dipilih.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
